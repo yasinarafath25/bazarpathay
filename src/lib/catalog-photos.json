@@ -1,0 +1,306 @@
+{
+  "miniket-rice": {
+    "src": "/catalog/miniket-rice.webp",
+    "kind": "generated"
+  },
+  "nazirshail-rice": {
+    "src": "/catalog/nazirshail-rice.webp",
+    "kind": "generated"
+  },
+  "chinigura-rice": {
+    "src": "/catalog/chinigura-rice.webp",
+    "kind": "generated"
+  },
+  "mosur-dal": {
+    "src": "/catalog/mosur-dal.webp",
+    "kind": "photo"
+  },
+  "mug-dal": {
+    "src": "/catalog/mug-dal.webp",
+    "kind": "photo"
+  },
+  "chola-boot": {
+    "src": "/catalog/chola-boot.webp",
+    "kind": "photo"
+  },
+  "potato": {
+    "src": "/catalog/potato.webp",
+    "kind": "generated"
+  },
+  "onion": {
+    "src": "/catalog/onion.webp",
+    "kind": "photo"
+  },
+  "tomato": {
+    "src": "/catalog/tomato.webp",
+    "kind": "photo"
+  },
+  "brinjal": {
+    "src": "/catalog/brinjal.webp",
+    "kind": "photo"
+  },
+  "green-chili": {
+    "src": "/catalog/green-chili.webp",
+    "kind": "photo"
+  },
+  "cauliflower": {
+    "src": "/catalog/cauliflower.webp",
+    "kind": "photo"
+  },
+  "deshi-lau": {
+    "src": "/catalog/deshi-lau.webp",
+    "kind": "photo"
+  },
+  "lal-shak": {
+    "src": "/catalog/lal-shak.webp",
+    "kind": "generated"
+  },
+  "shim": {
+    "src": "/catalog/shim.webp",
+    "kind": "generated"
+  },
+  "sagor-kola": {
+    "src": "/catalog/sagor-kola.webp",
+    "kind": "generated"
+  },
+  "guava": {
+    "src": "/catalog/guava.webp",
+    "kind": "photo"
+  },
+  "papaya": {
+    "src": "/catalog/papaya.webp",
+    "kind": "photo"
+  },
+  "malta": {
+    "src": "/catalog/malta.webp",
+    "kind": "photo"
+  },
+  "apple": {
+    "src": "/catalog/apple.webp",
+    "kind": "photo"
+  },
+  "rui-fish": {
+    "src": "/catalog/rui-fish.webp",
+    "kind": "photo"
+  },
+  "katla-fish": {
+    "src": "/catalog/katla-fish.webp",
+    "kind": "photo"
+  },
+  "ilish": {
+    "src": "/catalog/ilish.webp",
+    "kind": "photo"
+  },
+  "pangas": {
+    "src": "/catalog/pangas.webp",
+    "kind": "photo"
+  },
+  "beef": {
+    "src": "/catalog/beef.webp",
+    "kind": "photo"
+  },
+  "mutton": {
+    "src": "/catalog/mutton.webp",
+    "kind": "photo"
+  },
+  "broiler": {
+    "src": "/catalog/broiler.webp",
+    "kind": "photo"
+  },
+  "deshi-murgi": {
+    "src": "/catalog/deshi-murgi.webp",
+    "kind": "generated"
+  },
+  "farm-egg": {
+    "src": "/catalog/farm-egg.webp",
+    "kind": "photo"
+  },
+  "liquid-milk": {
+    "src": "/catalog/liquid-milk.webp",
+    "kind": "generated"
+  },
+  "mishti-doi": {
+    "src": "/catalog/mishti-doi.webp",
+    "kind": "photo"
+  },
+  "duck-egg": {
+    "src": "/catalog/duck-egg.webp",
+    "kind": "photo"
+  },
+  "sugar": {
+    "src": "/catalog/sugar.webp",
+    "kind": "photo"
+  },
+  "salt": {
+    "src": "/catalog/salt.webp",
+    "kind": "photo"
+  },
+  "atta": {
+    "src": "/catalog/atta.webp",
+    "kind": "photo"
+  },
+  "suji": {
+    "src": "/catalog/suji.webp",
+    "kind": "photo"
+  },
+  "turmeric": {
+    "src": "/catalog/turmeric.webp",
+    "kind": "photo"
+  },
+  "chili-powder": {
+    "src": "/catalog/chili-powder.webp",
+    "kind": "photo"
+  },
+  "cumin": {
+    "src": "/catalog/cumin.webp",
+    "kind": "photo"
+  },
+  "garlic": {
+    "src": "/catalog/garlic.webp",
+    "kind": "photo"
+  },
+  "ginger": {
+    "src": "/catalog/ginger.webp",
+    "kind": "photo"
+  },
+  "soybean-oil": {
+    "src": "/catalog/soybean-oil.webp",
+    "kind": "photo"
+  },
+  "mustard-oil": {
+    "src": "/catalog/mustard-oil.webp",
+    "kind": "photo"
+  },
+  "rice-bran-oil": {
+    "src": "/catalog/rice-bran-oil.webp",
+    "kind": "photo"
+  },
+  "bread": {
+    "src": "/catalog/bread.webp",
+    "kind": "photo"
+  },
+  "toast-biscuit": {
+    "src": "/catalog/toast-biscuit.webp",
+    "kind": "photo"
+  },
+  "pound-cake": {
+    "src": "/catalog/pound-cake.webp",
+    "kind": "photo"
+  },
+  "tea-leaves": {
+    "src": "/catalog/tea-leaves.webp",
+    "kind": "photo"
+  },
+  "mineral-water": {
+    "src": "/catalog/mineral-water.webp",
+    "kind": "generated"
+  },
+  "mango-juice": {
+    "src": "/catalog/mango-juice.webp",
+    "kind": "photo"
+  },
+  "detergent": {
+    "src": "/catalog/detergent.webp",
+    "kind": "photo"
+  },
+  "dish-wash": {
+    "src": "/catalog/dish-wash.webp",
+    "kind": "photo"
+  },
+  "mosquito-coil": {
+    "src": "/catalog/mosquito-coil.webp",
+    "kind": "photo"
+  },
+  "bath-soap": {
+    "src": "/catalog/bath-soap.webp",
+    "kind": "photo"
+  },
+  "shampoo": {
+    "src": "/catalog/shampoo.webp",
+    "kind": "generated"
+  },
+  "toothpaste": {
+    "src": "/catalog/toothpaste.webp",
+    "kind": "generated"
+  },
+  "khejur-gur": {
+    "src": "/catalog/khejur-gur.webp",
+    "kind": "generated"
+  },
+  "honey": {
+    "src": "/catalog/honey.webp",
+    "kind": "photo"
+  },
+  "gorur-dudh": {
+    "src": "/catalog/gorur-dudh.webp",
+    "kind": "photo"
+  },
+  "mishti-kumra": {
+    "src": "/catalog/mishti-kumra.webp",
+    "kind": "photo"
+  },
+  "deshi-alu": {
+    "src": "/catalog/deshi-alu.webp",
+    "kind": "photo"
+  },
+  "cat-rice-dal": {
+    "src": "/catalog/cat-rice-dal.webp",
+    "kind": "generated"
+  },
+  "cat-vegetables": {
+    "src": "/catalog/cat-vegetables.webp",
+    "kind": "photo"
+  },
+  "cat-fruits": {
+    "src": "/catalog/cat-fruits.webp",
+    "kind": "photo"
+  },
+  "cat-fish": {
+    "src": "/catalog/cat-fish.webp",
+    "kind": "photo"
+  },
+  "cat-meat": {
+    "src": "/catalog/cat-meat.webp",
+    "kind": "photo"
+  },
+  "cat-eggs-milk": {
+    "src": "/catalog/cat-eggs-milk.webp",
+    "kind": "generated"
+  },
+  "cat-grocery": {
+    "src": "/catalog/cat-grocery.webp",
+    "kind": "photo"
+  },
+  "cat-spices": {
+    "src": "/catalog/cat-spices.webp",
+    "kind": "photo"
+  },
+  "cat-oil": {
+    "src": "/catalog/cat-oil.webp",
+    "kind": "photo"
+  },
+  "cat-bakery": {
+    "src": "/catalog/cat-bakery.webp",
+    "kind": "photo"
+  },
+  "cat-beverages": {
+    "src": "/catalog/cat-beverages.webp",
+    "kind": "generated"
+  },
+  "cat-household": {
+    "src": "/catalog/cat-household.webp",
+    "kind": "generated"
+  },
+  "cat-agro": {
+    "src": "/catalog/cat-agro.webp",
+    "kind": "photo"
+  },
+  "cat-personal-care": {
+    "src": "/catalog/cat-personal-care.webp",
+    "kind": "generated"
+  },
+  "cat-pharmacy": {
+    "src": "/catalog/cat-pharmacy.webp",
+    "kind": "photo"
+  }
+}

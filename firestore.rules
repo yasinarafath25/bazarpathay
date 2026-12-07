@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+   function isSelf(uid) { return request.auth != null && request.auth.uid == uid; }
+   function active() {
+     return request.auth != null
+       && exists(/databases/$(database)/documents/access/$(request.auth.uid))
+       && get(/databases/$(database)/documents/access/$(request.auth.uid)).data.active == true;
+   }
+   function hasRole(role) {
+     return active() && (role in get(/databases/$(database)/documents/access/$(request.auth.uid)).data.roles);
+   }
+   function operator() { return hasRole('admin') || hasRole('super_admin'); }
+   match /access/{uid} {
+     allow get: if isSelf(uid) || hasRole('super_admin');
+     allow list: if hasRole('super_admin');
+   }
+   match /profiles/{uid} {
+     allow get: if (isSelf(uid) && active()) || hasRole('super_admin');
+     allow list: if hasRole('super_admin');
+   }
+   match /orders/{orderId} {
+     allow read: if active() && (resource.data.customerUid == request.auth.uid || operator());
+   }
+   match /sellerOrders/{subOrderId} {
+     allow read: if operator() || (hasRole('seller') && request.auth.uid in resource.data.sellerUids);
+   }
+   match /riderJobs/{jobId} {
+     allow read: if operator() || (hasRole('rider') && resource.data.riderUid == request.auth.uid);
+   }
+   match /{document=**} { allow read, write: if false; }
+ }
+}
