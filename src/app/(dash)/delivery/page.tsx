@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { packetCode } from "@/lib/order-reference";
 import { useState } from "react";
 import { Bike, CheckCircle2, Coins, ReceiptText, KeyRound, MapPin, Navigation, PackageCheck, Phone, Store, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
@@ -106,7 +107,7 @@ function DeliveryCard({ order, riderId, canAccept, onAccepted }: { order: Order;
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/10 font-semibold text-primary">{n(stopIndex + 1)}</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold leading-tight">{pick(seller)}</p>
-                  {mineActive && <p className="text-xs text-ink/70">{t("প্যাকেট কোড", "Packet code")}: <bdi className="font-mono">{order.code}-{n(order.sellerOrders.indexOf(s) + 1)}</bdi></p>}
+                  {mineActive && <p className="text-xs text-ink/70">{t("প্যাকেট কোড", "Packet code")}: <bdi className="font-mono">{packetCode(order, s.id)}</bdi></p>}
                   <p className="text-xs text-ink/65">{market}{phone && <> · {n(phone)}</>}</p>
                 </div>
                 <span className="shrink-0 whitespace-nowrap text-xs font-medium">{n(s.items.reduce((a, i) => a + i.qty, 0))} {t("পণ্য", "items")}</span>

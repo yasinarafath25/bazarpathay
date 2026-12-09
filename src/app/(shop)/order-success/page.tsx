@@ -44,6 +44,10 @@ function Inner() {
         <Link href={`/orders/${order.id}`} className={buttonVariants({ size: "lg" })}>{t("অর্ডার ট্র্যাক করুন", "Track order")}</Link>
         <Link href="/products" className={buttonVariants({ size: "lg", variant: "outline" })}>{t("আরও কেনাকাটা", "Keep shopping")}</Link>
       </div>
+      <p className="mt-4 text-sm text-ink/65">
+        <Link href="/orders" className="font-semibold text-primary underline">{t("আমার অর্ডার", "My orders")}</Link>
+        {" · "}{t("ডেমো অর্ডার এই ব্রাউজারেই সেভ হয়। ট্র্যাকিং পেজে বাতিল করার সুযোগ দেখা যাবে, যদি অর্ডারটি তখনও বাতিল করা যায়।", "Demo orders are saved in this browser. If the order can still be cancelled, the option appears on its tracking page.")}
+      </p>
     </div>
   );
 }

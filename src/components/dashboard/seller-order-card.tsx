@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useActor, useStore } from "@/lib/store";
 import { SELLER_STATUS_LABEL, useT } from "@/lib/i18n";
 import { advanceSellerOrder, DomainError } from "@/lib/db/ops";
+import { packetCode } from "@/lib/order-reference";
 import type { Order, SellerOrder, SellerOrderStatus } from "@/lib/types";
 import { Badge, Button, Card } from "@/components/ui";
 import { StatusBadge } from "@/components/shop/order-bits";
@@ -35,6 +36,7 @@ export function SellerOrderCard({ order, so, big }: { order: Order; so: SellerOr
           <StatusBadge status={order.status} />
         </div>
       </div>
+      <p className="mt-1 text-sm">{t("প্যাকেট কোড", "Packet code")}: <bdi className="font-mono font-semibold">{packetCode(order, so.id)}</bdi></p>
       <p className="mt-1 text-xs text-ink/55">
         {date(order.createdAt, true)} · {t("ডেলিভারি", "Delivery")}: {date(order.scheduledDate)} {order.slot} · {t("এলাকা", "Area")}: {pick(zones.find((z) => z.id === order.recipient.zoneId))}
       </p>

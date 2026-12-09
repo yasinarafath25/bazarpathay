@@ -44,9 +44,21 @@ await step(7, "receive order confirmation", async () => {
   console.log("   order", code);
 });
 await step(8, "switch to merchant dashboard", async () => { await role("MERCHANT", "/merchant"); await page.goto(BASE + "/merchant/orders"); });
-await step(9, "accept and prepare the order (all sellers)", async () => {
+const packetCodes = new Map();
+await step(9, "find each seller packet by code, then accept and prepare", async () => {
   for (const shop of ["m1", "m3"]) {
     await page.selectOption("#shop-switch", shop);
+    const search = page.getByRole("searchbox", { name: "অর্ডার বা প্যাকেট কোড খুঁজুন" });
+    await search.fill(code);
+    const packet = (await page.locator("bdi").filter({ hasText: new RegExp("^" + code + "-[0-9]+$") }).innerText()).trim();
+    packetCodes.set(shop, packet);
+    await search.fill(packet.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]));
+    await page.getByText(packet, { exact: true }).waitFor();
+    const hiddenItem = shop === "m1" ? "রুই মাছ" : "মিনিকেট চাল";
+    const visibleItem = shop === "m1" ? "মিনিকেট চাল" : "রুই মাছ";
+    await page.getByRole("listitem").filter({ hasText: visibleItem }).waitFor();
+    if (await page.getByRole("listitem").filter({ hasText: hiddenItem }).count()) throw new Error("Shop can see another shop's item");
+    await search.clear();
     const card = page.locator("div.rounded-2xl", { hasText: code }).filter({ has: page.getByRole("button", { name: "গ্রহণ করুন" }) }).first();
     await card.getByRole("button", { name: "গ্রহণ করুন" }).click();
     await page.getByRole("tab", { name: /প্রস্তুত হচ্ছে/ }).click();
@@ -63,6 +75,8 @@ await step(11, "accept, pick up, go out, confirm with OTP", async () => {
   const card = () => page.locator("div.rounded-2xl", { hasText: code }).last();
   await card().getByRole("button", { name: "কাজ গ্রহণ করুন" }).click();
   await page.getByRole("tab", { name: /আমার চলমান/ }).click();
+  if (new Set(packetCodes.values()).size !== 2) throw new Error("Expected distinct seller packet codes");
+  for (const packet of packetCodes.values()) await card().getByText(packet, { exact: true }).waitFor();
   await card().getByRole("button", { name: "পিকআপ সম্পন্ন" }).click();
   await card().getByRole("button", { name: "ডেলিভারির পথে" }).click();
   otp = await page.evaluate((c) => JSON.parse(localStorage.getItem("karimganj-bazar-demo")).state.db.orders.find((o) => o.code === c).deliveryOtp, code);
@@ -81,8 +95,27 @@ await step(14, "admin verifies the transaction", async () => {
   await page.goto(BASE + "/admin/payments");
   await page.getByText(`SIM-CARD_INTL-${code}`).waitFor();
   await page.goto(BASE + "/admin/orders");
+  await page.getByRole("textbox", { name: "খুঁজুন" }).fill(packetCodes.get("m1"));
   await page.getByRole("button", { name: code }).click();
+  for (const packet of packetCodes.values()) await page.getByRole("dialog").getByText(packet, { exact: true }).waitFor();
   await page.getByRole("dialog").getByText("ডেলিভারি সম্পন্ন").first().waitFor();
+});
+
+await step(15, "place and cancel a new demo order; keep it in history", async () => {
+  await role("EXPAT_CUSTOMER", "/expat");
+  await page.goto(BASE + "/products/rui-fish");
+  await page.getByRole("button", { name: "কার্টে যোগ করুন", exact: true }).click();
+  await page.goto(BASE + "/checkout");
+  await page.getByText("আমেনা খাতুন").click();
+  await page.getByRole("button", { name: /পেমেন্ট করুন/ }).click();
+  await page.waitForURL("**/order-success**");
+  const cancelledCode = (await page.locator("strong").filter({ hasText: /^KB-/ }).first().textContent()).trim();
+  await page.getByRole("link", { name: "অর্ডার ট্র্যাক করুন" }).click();
+  await page.getByRole("button", { name: "অর্ডার বাতিল", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "বাতিল করুন", exact: true }).click();
+  await page.goto(BASE + "/orders");
+  await page.getByRole("tab", { name: /সম্পন্ন\/বাতিল/ }).click();
+  await page.getByRole("link", { name: cancelledCode }).waitFor();
 });
 
 await browser.close();

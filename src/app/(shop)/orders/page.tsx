@@ -24,10 +24,11 @@ export default function OrdersPage() {
   return (
     <div>
       <h1 className="mb-4 text-2xl font-bold">{t("আমার অর্ডার", "My orders")}</h1>
+      <p className="mb-3 text-sm text-ink/65">{t("ডেমোর অর্ডার এই ব্রাউজারেই থাকে। বাতিল অর্ডার সম্পন্ন/বাতিল তালিকায় পাবেন।", "Demo orders stay in this browser. Cancelled orders remain in the Completed/Cancelled tab.")}</p>
       <Tabs value={f} onChange={setF} className="mb-4" items={[
         { value: "all", label: t("সব", "All"), count: mine.length },
         { value: "active", label: t("চলমান", "Active"), count: mine.filter((o) => !closed(o.status)).length },
-        { value: "done", label: t("সম্পন্ন/বাতিল", "Completed"), count: mine.filter((o) => closed(o.status)).length },
+        { value: "done", label: t("সম্পন্ন/বাতিল", "Completed/Cancelled"), count: mine.filter((o) => closed(o.status)).length },
       ]} />
       {list.length === 0 ? (
         <EmptyState icon={<ClipboardList />} title={t("কোনো অর্ডার নেই", "No orders yet")} action={<Link href="/products" className={buttonVariants()}>{t("বাজার শুরু করুন", "Start shopping")}</Link>} />
